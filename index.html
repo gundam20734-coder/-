@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>사자성어 이어말하기</title>
+
+<style>
+body{
+    font-family:"맑은 고딕";
+    background:#1f2937;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    font-size:45px;
+}
+
+#question{
+    font-size:90px;
+    margin-top:40px;
+    letter-spacing:15px;
+}
+
+#answer{
+    font-size:70px;
+    color:#ffd54f;
+    margin-top:30px;
+    height:80px;
+}
+
+button{
+    font-size:25px;
+    padding:15px 35px;
+    margin:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.draw{
+    background:#4CAF50;
+    color:white;
+}
+
+.show{
+    background:#ff9800;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>📚 사자성어 이어 말하기</h1>
+
+<div id="question">??</div>
+
+<div id="answer"></div>
+
+<button class="draw" onclick="nextQuestion()">🎲 문제 뽑기</button>
+
+<button class="show" onclick="showAnswer()">✅ 정답 보기</button>
+
+<script>
+
+const problems=[
+
+["새옹","지마"],
+["전화","위복"],
+["자업","자득"],
+["일석","이조"],
+["고진","감래"],
+["유비","무환"],
+["동병","상련"],
+["우왕","좌왕"],
+["십중","팔구"],
+["작심","삼일"],
+["자포","자기"],
+["천고","마비"],
+["청출","어람"],
+["우공","이산"],
+["결자","해지"],
+["권선","징악"],
+["근묵","자흑"],
+["금상","첨화"],
+["금의","환향"],
+["대기","만성"],
+["대동","소이"],
+["동고","동락"],
+["명실","상부"],
+["박학","다식"],
+["배은","망덕"],
+["백년","가약"],
+["백전","백승"],
+["부화","뇌동"],
+["사면","초가"],
+["사필","귀정"],
+["삼고","초려"],
+["설상","가상"],
+["소탐","대실"],
+["수수","방관"],
+["수주","대토"],
+["순망","치한"],
+["안빈","낙도"],
+["암중","모색"],
+["양두","구육"],
+["역지","사지"],
+["연목","구어"],
+["오합","지졸"],
+["온고","지신"],
+["와신","상담"],
+["외유","내강"],
+["용두","사미"],
+["이심","전심"],
+["인과","응보"],
+["일거","양득"],
+["일취","월장"],
+["임기","응변"],
+["적반","하장"],
+["전전","긍긍"],
+["점입","가경"],
+["조삼","모사"],
+["주객","전도"],
+["죽마","고우"],
+["중구","난방"],
+["지록","위마"],
+["지피","지기"],
+["천차","만별"],
+["청천","벽력"],
+["초지","일관"],
+["촌철","살인"],
+["칠전","팔기"],
+["파죽","지세"],
+["풍전","등화"],
+["학수","고대"],
+["함흥","차사"],
+["호가","호위"],
+["화룡","점정"]
+
+];
+
+let remain=[...problems];
+let current=null;
+
+function nextQuestion(){
+
+    if(remain.length==0){
+        remain=[...problems];
+        alert("모든 문제가 출제되어 다시 섞습니다.");
+    }
+
+    let index=Math.floor(Math.random()*remain.length);
+
+    current=remain[index];
+
+    remain.splice(index,1);
+
+    document.getElementById("question").innerHTML=current[0];
+
+    document.getElementById("answer").innerHTML="";
+}
+
+function showAnswer(){
+
+    if(current==null) return;
+
+    document.getElementById("answer").innerHTML=current[1];
+
+}
+
+</script>
+
+</body>
+</html>
